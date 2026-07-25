@@ -48,6 +48,12 @@
             <scope>runtime</scope>
         </dependency>
 
+        <dependency>
+            <groupId>com.google.cloud.sql</groupId>
+             <artifactId>postgres-socket-factory</artifactId>
+         <version>1.19.1</version>
+        </dependency>
+
         <!-- In-memory DB for easy local run without installing Postgres -->
         <dependency>
             <groupId>com.h2database</groupId>
