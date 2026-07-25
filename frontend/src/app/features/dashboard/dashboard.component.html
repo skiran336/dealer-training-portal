@@ -1,0 +1,59 @@
+<div class="page">
+  <header>
+    <div>
+      <h1>My Training</h1>
+      <p class="welcome">Welcome back, {{ auth.currentUser()?.fullName }}</p>
+    </div>
+    <nav>
+      <a routerLink="/courses">Browse Courses</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin">Admin Panel</a>
+      }
+      <button (click)="logout()">Log out</button>
+    </nav>
+  </header>
+
+  <section>
+    <h2>In Progress / Enrolled</h2>
+    @if (enrollments().length === 0) {
+      <p class="empty">You haven't enrolled in any courses yet. <a routerLink="/courses">Browse courses</a>.</p>
+    }
+    <div class="card-grid">
+      @for (enrollment of enrollments(); track enrollment.id) {
+        <div class="card">
+          <h3>{{ enrollment.course.title }}</h3>
+          <p class="category">{{ enrollment.course.category }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="enrollment.progressPercent"></div>
+          </div>
+          <p class="progress-label">{{ enrollment.progressPercent }}% complete</p>
+
+          @if (enrollment.status === 'IN_PROGRESS') {
+            <div class="progress-actions">
+              <button (click)="markProgress(enrollment.course.id, 50)">Mark 50%</button>
+              <button (click)="markProgress(enrollment.course.id, 100)">Mark Complete</button>
+            </div>
+          } @else {
+            <p class="completed-badge">✓ Completed</p>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>My Certifications</h2>
+    @if (certifications().length === 0) {
+      <p class="empty">No certifications yet — complete a course to earn one.</p>
+    }
+    <div class="card-grid">
+      @for (cert of certifications(); track cert.id) {
+        <div class="card cert-card">
+          <h3>{{ cert.course.title }}</h3>
+          <p class="cert-code">{{ cert.certificateCode }}</p>
+          <p class="cert-date">Issued {{ cert.issuedAt | date: 'mediumDate' }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

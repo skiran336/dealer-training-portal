@@ -1,0 +1,72 @@
+.page {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.back-link {
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+h1 {
+  color: #1a2b4c;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.category {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.35rem;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  color: #111827;
+}
+
+.description {
+  font-size: 0.9rem;
+  color: #4b5563;
+  flex-grow: 1;
+}
+
+.duration {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin: 0.5rem 0 1rem;
+}
+
+button {
+  padding: 0.55rem;
+  background: #1a2b4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.enrolled-btn {
+  background: #e5e7eb;
+  color: #6b7280;
+  cursor: default;
+}

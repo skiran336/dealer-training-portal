@@ -1,0 +1,145 @@
+.page {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+h1 {
+  color: #1a2b4c;
+  margin: 0;
+}
+
+.welcome {
+  color: #6b7280;
+  margin: 0.25rem 0 0;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+nav a {
+  color: #1a2b4c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav button {
+  background: #f3f4f6;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: #1a2b4c;
+  margin-bottom: 1rem;
+}
+
+.empty {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.category {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.75rem;
+}
+
+.progress-bar {
+  background: #e5e7eb;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #2563eb;
+  height: 100%;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0.4rem 0 0.75rem;
+}
+
+.progress-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.progress-actions button {
+  flex: 1;
+  padding: 0.4rem;
+  border: 1px solid #1a2b4c;
+  background: white;
+  color: #1a2b4c;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.completed-badge {
+  color: #059669;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.cert-card {
+  border-left: 4px solid #059669;
+}
+
+.cert-code {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #059669;
+  margin: 0.25rem 0;
+}
+
+.cert-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin: 0;
+}

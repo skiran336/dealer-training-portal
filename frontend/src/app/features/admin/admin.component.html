@@ -1,0 +1,59 @@
+<div class="page">
+  <header>
+    <a routerLink="/dashboard" class="back-link">← Back to dashboard</a>
+    <h1>Admin: Manage Courses</h1>
+  </header>
+
+  <div class="layout">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="course-form">
+      <h2>{{ editingId() ? 'Edit Course' : 'New Course' }}</h2>
+
+      <label>
+        Title
+        <input type="text" formControlName="title" placeholder="e.g. Vehicle Safety Fundamentals" />
+      </label>
+
+      <label>
+        Category
+        <input type="text" formControlName="category" placeholder="e.g. Compliance" />
+      </label>
+
+      <label>
+        Description
+        <textarea formControlName="description" rows="3" placeholder="What this course covers"></textarea>
+      </label>
+
+      <label>
+        Duration (minutes)
+        <input type="number" formControlName="durationMinutes" min="1" />
+      </label>
+
+      @if (successMessage()) {
+        <p class="success">{{ successMessage() }}</p>
+      }
+
+      <div class="form-actions">
+        <button type="submit">{{ editingId() ? 'Save Changes' : 'Create Course' }}</button>
+        @if (editingId()) {
+          <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+
+    <div class="course-table">
+      <h2>Existing Courses</h2>
+      @for (course of courses(); track course.id) {
+        <div class="row">
+          <div>
+            <strong>{{ course.title }}</strong>
+            <p>{{ course.category }} · {{ course.durationMinutes }} min</p>
+          </div>
+          <div class="row-actions">
+            <button (click)="edit(course)">Edit</button>
+            <button class="danger" (click)="remove(course.id)">Deactivate</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

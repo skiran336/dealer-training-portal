@@ -1,0 +1,27 @@
+<div class="page">
+  <header>
+    <a routerLink="/dashboard" class="back-link">← Back to dashboard</a>
+    <h1>Available Courses</h1>
+  </header>
+
+  @if (loading()) {
+    <p>Loading courses…</p>
+  }
+
+  <div class="card-grid">
+    @for (course of courses(); track course.id) {
+      <div class="card">
+        <p class="category">{{ course.category }}</p>
+        <h3>{{ course.title }}</h3>
+        <p class="description">{{ course.description }}</p>
+        <p class="duration">{{ course.durationMinutes }} min</p>
+
+        @if (isEnrolled(course.id)) {
+          <button class="enrolled-btn" disabled>Enrolled</button>
+        } @else {
+          <button (click)="enroll(course.id)">Enroll</button>
+        }
+      </div>
+    }
+  </div>
+</div>

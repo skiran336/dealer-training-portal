@@ -1,0 +1,39 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Dealer Training Portal</h1>
+    <p class="subtitle">{{ isRegisterMode() ? 'Create an account' : 'Sign in to continue' }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      @if (isRegisterMode()) {
+        <label>
+          Full name
+          <input type="text" formControlName="fullName" placeholder="Jane Doe" />
+        </label>
+      }
+
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="you@dealership.com" />
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="At least 6 characters" />
+      </label>
+
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Please wait…' : (isRegisterMode() ? 'Create account' : 'Sign in') }}
+      </button>
+    </form>
+
+    <button class="link-btn" (click)="toggleMode()">
+      {{ isRegisterMode() ? 'Already have an account? Sign in' : "New here? Create an account" }}
+    </button>
+
+    <p class="demo-hint">Demo admin login: admin&#64;dealertraining.com / admin123</p>
+  </div>
+</div>
